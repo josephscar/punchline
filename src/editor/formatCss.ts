@@ -1,4 +1,5 @@
 import type { ScriptFormat } from '../core/formats';
+import { ELEMENT_KINDS } from '../core/types';
 import { editorSpaceBefore } from './plugins/layout';
 
 /**
@@ -16,7 +17,9 @@ export function formatCss(format: ScriptFormat): string {
     `.pl-page .pl-el-label { left: -${left - 1}ch; width: ${left - 3}ch; }`,
     `.pl-page .pl-page-break { left: -${left}ch; width: ${page.widthIn * 10}ch; }`,
   ];
-  for (const kind of format.elementOrder) {
+  // Every element, not just the ones in the menu: a feature leaves acts out
+  // of its menu, but act headings already in a script still need styling.
+  for (const kind of ELEMENT_KINDS) {
     const s = format.elements[kind];
     const sel = `.pl-el[data-kind="${kind}"]`;
     const decl = [
